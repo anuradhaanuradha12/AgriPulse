@@ -1,5 +1,0 @@
-[DB] Using in-memory mongomock database (data is NOT persisted)
-[SEED] Admin created -> admin@agripulse.local / Admin@123
-[KrushiIQ Nova] API server on http://localhost:5000
- * Serving Flask app 'app'
- * Debug mode: off
