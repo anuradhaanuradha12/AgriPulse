@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+venv/
+.env
+backend/ml/models/*.joblib
+backend/uploads/
+node_modules/
+frontend/dist/
+*.log
+cookies.txt
+backend/.demo_db_snapshot.pkl

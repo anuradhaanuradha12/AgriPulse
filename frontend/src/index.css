@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/* ---------- Google Translate chrome: hide the toolbar, banner and highlights ---------- */
+.goog-te-banner-frame,
+.goog-te-balloon-frame,
+#goog-gt-tt,
+#google_translate_element,
+.skiptranslate > iframe {
+  display: none !important;
+}
+body {
+  top: 0 !important;
+}
+.goog-text-highlight {
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* ---------- Theme tokens (spec 5.3: dark-tech + light-glass) ---------- */
+:root,
+[data-theme="dark"] {
+  --bg: #06130e;
+  --bg-glow-a: rgba(52, 227, 154, 0.14);
+  --bg-glow-b: rgba(60, 200, 240, 0.10);
+  --surface: rgba(14, 38, 28, 0.58);
+  --surface-strong: rgba(18, 48, 36, 0.85);
+  --border: rgba(52, 227, 154, 0.22);
+  --border-strong: rgba(52, 227, 154, 0.55);
+  --glow: 0 0 0 1px rgba(52, 227, 154, 0.25), 0 0 24px rgba(52, 227, 154, 0.12);
+  --text: #e3f3ea;
+  --muted: #8db2a1;
+  --leaf: #34e39a;
+  --water: #3cc8f0;
+  --sun: #f2b544;
+  --soil: #c08a58;
+  --danger: #ff6b6b;
+  --on-leaf: #032015;
+  --input: rgba(4, 20, 14, 0.7);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #e9f2ec;
+  --bg-glow-a: rgba(14, 138, 95, 0.12);
+  --bg-glow-b: rgba(20, 130, 190, 0.10);
+  --surface: rgba(255, 255, 255, 0.62);
+  --surface-strong: rgba(255, 255, 255, 0.92);
+  --border: rgba(15, 80, 55, 0.14);
+  --border-strong: rgba(14, 138, 95, 0.45);
+  --glow: 0 1px 2px rgba(15, 60, 40, 0.06), 0 8px 24px rgba(15, 60, 40, 0.08);
+  --text: #0f2a1f;
+  --muted: #4d6b5d;
+  --leaf: #0e8a5f;
+  --water: #1478b4;
+  --sun: #b7780d;
+  --soil: #8a5a2e;
+  --danger: #c0392b;
+  --on-leaf: #ffffff;
+  --input: rgba(255, 255, 255, 0.85);
+  color-scheme: light;
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, var(--bg-glow-a), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, var(--bg-glow-b), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: "Noto Sans", "Noto Sans Kannada", "Noto Sans Telugu", "Noto Sans Devanagari",
+    "Noto Sans Tamil", "Noto Sans Gurmukhi", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  transition: background-color .3s ease, color .3s ease;
+}
+h1, h2, h3, .display { font-family: "Outfit", "Noto Sans", system-ui, sans-serif; letter-spacing: -0.01em; }
+
+/* Component classes live in the components layer so Tailwind utilities (md:hidden, etc.) can override them */
+@layer components {
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--glow);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+.muted { color: var(--muted); }
+.text-leaf { color: var(--leaf); }
+.text-water { color: var(--water); }
+.text-sun { color: var(--sun); }
+.text-danger { color: var(--danger); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .6rem 1.1rem; border-radius: 12px; font-weight: 600; cursor: pointer;
+  border: 1px solid var(--border-strong); background: transparent; color: var(--text);
+  transition: background .15s, transform .1s;
+}
+.btn:hover { background: color-mix(in srgb, var(--leaf) 12%, transparent); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-primary { background: var(--leaf); color: var(--on-leaf); border-color: var(--leaf); }
+.btn-primary:hover { background: color-mix(in srgb, var(--leaf) 85%, white); }
+.btn-danger { border-color: var(--danger); color: var(--danger); }
+.btn-sm { padding: .35rem .7rem; font-size: .85rem; border-radius: 9px; }
+
+.field { display: flex; flex-direction: column; gap: .3rem; font-size: .88rem; color: var(--muted); }
+.input {
+  width: 100%; padding: .6rem .8rem; border-radius: 11px; font: inherit; font-size: .95rem;
+  background: var(--input); color: var(--text); border: 1px solid var(--border);
+}
+.input:focus { outline: none; border-color: var(--leaf); box-shadow: 0 0 0 3px color-mix(in srgb, var(--leaf) 22%, transparent); }
+select.input option { background: var(--surface-strong); color: var(--text); }
+
+:focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; }
+
+.table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.table th { text-align: left; font-weight: 600; color: var(--muted); padding: .6rem .7rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.table td { padding: .55rem .7rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.scroll-x { overflow-x: auto; }
+
+.pill { display: inline-flex; align-items: center; gap: .35rem; padding: .15rem .6rem; border-radius: 999px; font-size: .78rem; font-weight: 600; border: 1px solid currentColor; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; display: inline-block; }
+.live-dot { animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .3 } }
+
+.nav-link { display: flex; align-items: center; gap: .7rem; padding: .6rem .8rem; border-radius: 11px; color: var(--muted); text-decoration: none; font-weight: 500; }
+.nav-link:hover { color: var(--text); background: color-mix(in srgb, var(--leaf) 8%, transparent); }
+.nav-link.active { color: var(--text); background: color-mix(in srgb, var(--leaf) 16%, transparent); box-shadow: inset 3px 0 0 var(--leaf); }
+
+.prose-ai h3 { font-size: 1.08rem; margin: 1.1rem 0 .4rem; color: var(--leaf); }
+.prose-ai p { margin: .35rem 0; max-width: 75ch; }
+.prose-ai ul { margin: .3rem 0 .6rem 1.2rem; list-style: disc; }
+.prose-ai li { margin: .2rem 0; }
+
+}
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+@media print {
+  body { background: white !important; color: black !important; }
+  .no-print { display: none !important; }
+  .glass { box-shadow: none !important; border: 1px solid #ccc !important; background: white !important; backdrop-filter: none !important; }
+  .print-area { margin: 0 !important; padding: 0 !important; }
+  .table td, .table th { color: black !important; border-color: #ccc !important; font-size: 10px; }
+}

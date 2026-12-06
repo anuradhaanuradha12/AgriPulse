@@ -1,0 +1,75 @@
+{
+  "harvest": {
+    "name": "Harvest duration prediction",
+    "task": "regression (days to maturity)",
+    "algorithm": "RandomForestRegressor",
+    "features": [
+      "crop_code",
+      "reference_duration_days",
+      "has_variety",
+      "sow_month_sin",
+      "sow_month_cos",
+      "is_kharif"
+    ],
+    "target": "days_to_maturity",
+    "selected_metrics": {
+      "mae": 1.201,
+      "rmse": 1.598,
+      "r2": 0.9996
+    },
+    "candidates": {
+      "RandomForestRegressor": {
+        "mae": 1.201,
+        "rmse": 1.598,
+        "r2": 0.9996
+      },
+      "LinearRegression": {
+        "mae": 2.057,
+        "rmse": 2.888,
+        "r2": 0.9988
+      }
+    },
+    "training_samples": 228,
+    "validation": "random 80/20 split",
+    "data_provenance": "reference crop/variety durations (services.knowledge_base) with a seasonal adjustment",
+    "provenance_note": "Derived from published reference durations, not from field-observed harvest records. High R2 means the model reproduces the reference rule; it is not evidence of field accuracy. The app labels harvest output as a reference-based estimate.",
+    "trained_at": "2026-12-01"
+  },
+  "market_price": {
+    "name": "Market price prediction",
+    "task": "regression (next-day modal price, INR/quintal)",
+    "algorithm": "RandomForestRegressor",
+    "features": [
+      "lag1_price",
+      "lag2_price",
+      "lag3_price",
+      "doy_sin",
+      "doy_cos",
+      "dow"
+    ],
+    "target": "target_price",
+    "selected_metrics": {
+      "mae": 27.464,
+      "rmse": 38.661,
+      "r2": 0.9997
+    },
+    "candidates": {
+      "RandomForestRegressor": {
+        "mae": 27.464,
+        "rmse": 38.661,
+        "r2": 0.9997
+      },
+      "LinearRegression": {
+        "mae": 30.525,
+        "rmse": 43.737,
+        "r2": 0.9996
+      }
+    },
+    "training_samples": 3484,
+    "test_samples": 872,
+    "validation": "time-ordered split (older 80% train, newer 20% test)",
+    "data_provenance": "sample/reference price series (services.market_data)",
+    "provenance_note": "Trained on the labelled sample/reference series because no live AGMARKNET feed is wired yet. Predictions are model output, not observed market prices, and the app labels them accordingly.",
+    "trained_at": "2026-12-01"
+  }
+}

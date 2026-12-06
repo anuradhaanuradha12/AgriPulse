@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "strict": false,
+    "outDir": ".",
+    "rootDir": "."
+  },
+  "include": ["capture_screenshots.cjs"]
+}

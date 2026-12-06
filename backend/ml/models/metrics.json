@@ -1,0 +1,28 @@
+{
+  "crop_accuracy": 0.9698,
+  "crop_feature_importance": {
+    "soil_moisture": 0.1151,
+    "soil_temp": 0.0815,
+    "soil_ph": 0.0607,
+    "nitrogen": 0.1727,
+    "phosphorus": 0.1904,
+    "potassium": 0.1663,
+    "air_temp": 0.058,
+    "air_humidity": 0.1554
+  },
+  "irrigation_mae_minutes": 2.6,
+  "irrigation_r2": 0.9792,
+  "yield_mae_t_ha": 0.852,
+  "yield_r2": 0.9772,
+  "yield_feature_importance": {
+    "crop_code": 0.8531,
+    "nitrogen": 0.0059,
+    "phosphorus": 0.0042,
+    "potassium": 0.0035,
+    "soil_ph": 0.0032,
+    "rainfall_mm": 0.0501,
+    "air_temp": 0.0134,
+    "fertilizer_kg_per_acre": 0.0104,
+    "irrigation_adequacy": 0.0561
+  }
+}
